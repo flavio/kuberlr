@@ -35,6 +35,16 @@ jobs:
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  winget:
+    needs: goreleaser
+    # Pre-release tags, such as v0.4.3-rc1, stay out of WinGet.
+    if: ${{ !contains(github.ref_name, '-') }}
+    permissions: {}
+    uses: $/.github/workflows/winget.yml
+    with:
+      tag: ${{ github.ref_name }}
+    secrets:
+      WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
   docker-image:
     runs-on: ubuntu-latest
     permissions:

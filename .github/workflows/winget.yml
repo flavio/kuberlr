@@ -1,0 +1,33 @@
+name: Publish to WinGet
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag to publish, such as v0.9.0
+        required: true
+        type: string
+    secrets:
+      WINGET_TOKEN:
+        description: Classic PAT with the public_repo scope; its owner's winget-pkgs fork opens the pull request
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, such as v0.9.0
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  winget-releaser:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: vedantmgoyal9/winget-releaser@b7370d4d152efdce803a26cc6ca9eee58cb2ad54 # v2
+        with:
+          identifier: flavio.kuberlr
+          release-tag: ${{ inputs.tag }}
+          installers-regex: '_windows_(amd64|arm64)\.zip$'
+          token: ${{ secrets.WINGET_TOKEN }}
