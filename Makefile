@@ -141,8 +141,8 @@ GOLANGCI_LINT = $(LOCALBIN)/golangci-lint-$(GOLANGCI_LINT_VERSION)
 MOCKERY = $(LOCALBIN)/mockery-$(MOCKERY_VERSION)
 
 ## Tool Versions
-GOLANGCI_LINT_VERSION ?= v2.15.0
-MOCKERY_VERSION ?= v3.9.2
+GOLANGCI_LINT_VERSION ?= v2.16.0
+MOCKERY_VERSION ?= v3.10.0
 
 .PHONY: golangci-lint
 golangci-lint: $(GOLANGCI_LINT) ## Download golangci-lint locally if necessary.
